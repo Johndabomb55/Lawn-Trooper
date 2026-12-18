@@ -803,7 +803,7 @@ export default function SimpleBuilder({ initialPlan = null }: SimpleBuilderProps
                           advanceTimerRef.current = setTimeout(() => update({ step: 3 }), 180);
                         }
                       }}
-                      className={`relative text-left rounded-xl border px-4 pb-4 pt-8 transition active:scale-[0.99] ${
+                      className={`relative flex h-full flex-col justify-start text-left rounded-xl border px-4 pb-4 pt-8 transition active:scale-[0.99] ${
                         active
                           ? "border-primary bg-primary/5 ring-2 ring-primary/30"
                           : "border-border hover:border-primary/40"
