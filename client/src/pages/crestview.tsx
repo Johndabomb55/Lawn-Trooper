@@ -192,8 +192,7 @@ export default function CrestviewPage() {
                 ))}
               </ul>
               <p className="mb-4 text-sm">
-                We pull weeds by hand where needed. John will confirm the work
-                for your yard.
+                John will confirm the work for your yard in writing.
               </p>
               {bonus && offer.incentive.kind !== "none" && (
                 <div className="rounded-xl border border-[#ddc896] bg-[#fff3d7] p-4">
