@@ -5,6 +5,7 @@ import {
   quoteTerms as copy,
   routeOffer as route,
   offerAvailable,
+  offerOpen,
   sourceContext,
 } from "@shared/routeMembership";
 import { special } from "@shared/neighborhoodSpecial";
@@ -111,7 +112,7 @@ function WebsiteRequest({
   async function send(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (sending.current) return;
-    if (!offerAvailable(route)) return finish("closed");
+    if (!offerOpen(route)) return finish("closed");
     const form = e.currentTarget;
     const raw = new FormData(form);
     const get = (key: string) => sanitize(String(raw.get(key) ?? ""));
@@ -162,7 +163,8 @@ function WebsiteRequest({
         ? "Personal callback requested. No appointment booked."
         : "Free quote requested.",
       callback && get("time") && "Preferred time (Central): " + get("time"),
-      "Christmas neighborhood quote inquiry only. No enrollment or payment.",
+      (offerAvailable(route) ? "December neighborhood" : "Neighborhood") +
+        " quote inquiry only. No enrollment or payment.",
       "Street screening: " +
         checkBlock(address, route.segments) +
         ". Confirm address, yard and price with John.",
@@ -197,7 +199,9 @@ function WebsiteRequest({
           propertyType: "residential",
           plan: callback
             ? "Personal call request for John"
-            : "December neighborhood quote request",
+            : offerAvailable(route)
+              ? "December neighborhood quote request"
+              : "Neighborhood quote request",
           contactMethod: "phone",
           yardSize: "Free yard assessment requested",
           basicAddons: [],
@@ -273,7 +277,7 @@ function WebsiteRequest({
             call us.
           </p>
         ) : state === "closed" ? (
-          <p>The December special has ended. Please call about lawn care.</p>
+          <p>Please call us about lawn care.</p>
         ) : (
           <p className="text-sm">
             {callback

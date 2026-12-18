@@ -18,6 +18,7 @@ import { special } from "@shared/neighborhoodSpecial";
 import {
   enrollmentDeadline,
   offerAvailable,
+  offerOpen,
   routeOffer as offer,
   savingsFor,
   quoteTerms as copy,
@@ -29,7 +30,8 @@ const linkStyle =
   "flex min-h-12 min-w-0 items-center justify-center gap-2 rounded-xl border border-[#bad1bc]/65 px-2 py-2 text-center text-base font-semibold hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2";
 
 export default function CrestviewPage() {
-  const [open, setOpen] = useState(() => offerAvailable(offer));
+  const [open, setOpen] = useState(() => offerOpen(offer));
+  const [bonus, setBonus] = useState(() => offerAvailable(offer));
   const [call, setCall] = useState(false);
   function request(callback: boolean) {
     setCall(callback);
@@ -49,7 +51,8 @@ export default function CrestviewPage() {
     document.head.append(meta);
     function refresh() {
       const active = offerAvailable(offer);
-      setOpen(active);
+      setOpen(offerOpen(offer));
+      setBonus(active);
       document.title = active
         ? offer.headline + " | Lawn Trooper"
         : "Athens neighborhood lawn care | Lawn Trooper";
@@ -78,10 +81,10 @@ export default function CrestviewPage() {
                 <div className="text-center md:text-left">
                   <p className="flex items-center justify-center gap-2 text-sm font-bold text-[#fbe2a6] md:justify-start">
                     <TreePine aria-hidden size={18} />
-                    {offer.headline}
+                    {bonus ? offer.headline : "Neighborhood Lawn Care"}
                   </p>
                   <h1 className="mt-2 text-balance text-[2rem] font-bold normal-case leading-[1.07] tracking-tight md:text-5xl">
-                    {offer.greeting}
+                    {bonus ? offer.greeting : "Hello, Neighbor!"}
                   </h1>
                   <p className="mx-auto mt-2 max-w-sm text-balance leading-snug text-[#f7f4e8] md:mx-0 md:text-xl">
                     {offer.intro}
@@ -192,7 +195,7 @@ export default function CrestviewPage() {
                 We pull weeds by hand where needed. John will confirm the work
                 for your yard.
               </p>
-              {offer.incentive.kind !== "none" && (
+              {bonus && offer.incentive.kind !== "none" && (
                 <div className="rounded-xl border border-[#ddc896] bg-[#fff3d7] p-4">
                   <h3 className="mb-1 flex items-center gap-2 font-bold normal-case tracking-normal text-[#873329]">
                     <Gift aria-hidden size={20} />
@@ -213,8 +216,7 @@ export default function CrestviewPage() {
               Neighborhood lawn care in Athens
             </h1>
             <p>
-              The December special has ended. We’ll honor any quote you’ve
-              already accepted.
+              Call us to talk about lawn care for your yard.
             </p>
             <NeighborhoodCall />
           </section>

@@ -100,14 +100,11 @@ export const routeOffer = defineCampaign({
   intro: special.intro,
   headline: december.headline,
   rates: Object.freeze({ annual: 99, flexible: 119 }),
+  // Approved services only. No allowances or Boost revision on the public page.
   scope: [
     "Biweekly mowing during the growing season",
     "Fall and winter leaf care",
-    "Seasonal shrub and landscape trimming",
-    "Flower-bed maintenance",
-    "Mulch refresh",
-    "Spring Lawn Boost",
-    "Weed management where appropriate and legally authorized",
+    "Personalized seasonal landscaping",
   ],
   incentive: {
     kind: "light-leaf",
@@ -152,6 +149,12 @@ export function enrollmentDeadline(c: Campaign) {
     }).format(new Date(c.closes)) + " Central"
   );
 }
+// The neighborhood membership offer stays open after the December window.
+// Printed door hangers keep working; only the December bonus expires.
+export function offerOpen(c: Campaign, now = new Date()) {
+  return now.getTime() >= Date.parse(c.opens);
+}
+// December bonus window (opens .. closes).
 export function offerAvailable(c: Campaign, now = new Date()) {
   return (
     now.getTime() >= Date.parse(c.opens) && now.getTime() < Date.parse(c.closes)
