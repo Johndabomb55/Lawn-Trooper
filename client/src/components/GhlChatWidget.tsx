@@ -44,7 +44,7 @@ export default function GhlChatWidget() {
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const shouldHide = hiddenRoutes.some((route) => location.startsWith(route));
+    const shouldHide = /^\/crestview\/?$/i.test(location) || hiddenRoutes.some((route) => location.startsWith(route));
     document.body.classList.toggle(BODY_HIDE_CLASS, shouldHide);
     return () => {
       document.body.classList.remove(BODY_HIDE_CLASS);
@@ -76,7 +76,7 @@ export default function GhlChatWidget() {
     document.head.appendChild(style);
   }, []);
 
-  const onHiddenRoute = hiddenRoutes.some((route) => location.startsWith(route));
+  const onHiddenRoute = /^\/crestview\/?$/i.test(location) || hiddenRoutes.some((route) => location.startsWith(route));
   // Only render the close control when the widget is actually eligible to display
   // (script configured, route not in hidden list, and user hasn't dismissed).
   if (dismissed || !widgetSrc || onHiddenRoute) return null;
