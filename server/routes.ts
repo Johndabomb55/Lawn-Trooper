@@ -466,7 +466,11 @@ export async function registerRoutes(
     }
   });
 
+  // SECURITY (containment): delivery audit disabled. Always 404, never cached.
   app.get("/api/delivery-audit", (_req, res) => {
+    res.set("Cache-Control", "no-store");
+    res.status(404).json({ message: "Not found" });
+    return;
     const webhookConfigured = Boolean(process.env.GHL_WEBHOOK_URL || process.env.GOHIGHLEVEL_WEBHOOK_URL);
     const resendConfigured = Boolean(process.env.RESEND_API_KEY || process.env.REPLIT_CONNECTORS_HOSTNAME);
     res.json({
