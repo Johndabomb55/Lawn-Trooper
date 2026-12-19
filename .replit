@@ -7,7 +7,7 @@ channel = "stable-24_05"
 
 [deployment]
 deploymentTarget = "autoscale"
-build = ["sh", "-ec", "npm ci --include=dev --ignore-scripts --no-audit --no-fund && npm run build"]
+build = ["sh", "-ec", "npm ci --include=dev --ignore-scripts --no-audit --no-fund && VITE_CRESTVIEW_FORM_RELEASE=LT-CRESTVIEW-2026-12-19-RC4/voPIW9CXsl9t1GWP89K7 npm run build"]
 run = ["node", "./dist/index.cjs"]
 
 [deployment.database]

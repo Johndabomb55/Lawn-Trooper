@@ -137,7 +137,7 @@ div[id*="chat-widget"][style*="position: fixed"] {
 }
 
 body.lt-chat-hidden iframe[src*="msgsndr.com"],
-body.lt-chat-hidden iframe[src*="leadconnectorhq.com"],
+body.lt-chat-hidden iframe[src*="leadconnectorhq.com"]:not(#crestview-inquiry),
 body.lt-chat-hidden div[class*="lc-chat"],
 body.lt-chat-hidden div[id*="chat-widget"] {
   display: none !important;

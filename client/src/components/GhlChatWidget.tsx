@@ -20,6 +20,9 @@ export default function GhlChatWidget() {
   const [location] = useLocation();
   const widgetSrc = import.meta.env.VITE_GHL_CHAT_WIDGET_SRC as string | undefined;
   const hiddenRoutes = parseHiddenRoutes(import.meta.env.VITE_GHL_CHAT_HIDE_ROUTES as string | undefined);
+  const onHiddenRoute =
+    /^\/crestview\/?$/i.test(location) ||
+    hiddenRoutes.some((route) => location.startsWith(route));
   const [dismissed, setDismissed] = useState<boolean>(() => {
     if (typeof window === "undefined") return false;
     try {
@@ -30,7 +33,7 @@ export default function GhlChatWidget() {
   });
 
   useEffect(() => {
-    if (typeof window === "undefined" || !widgetSrc) return;
+    if (typeof window === "undefined" || !widgetSrc || onHiddenRoute) return;
     if (document.getElementById(CHAT_SCRIPT_ID)) return;
 
     const script = document.createElement("script");
@@ -40,16 +43,15 @@ export default function GhlChatWidget() {
     script.defer = true;
     script.setAttribute("data-chat-provider", "ghl");
     document.body.appendChild(script);
-  }, [widgetSrc]);
+  }, [widgetSrc, onHiddenRoute]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
-    const shouldHide = hiddenRoutes.some((route) => location.startsWith(route));
-    document.body.classList.toggle(BODY_HIDE_CLASS, shouldHide);
+    document.body.classList.toggle(BODY_HIDE_CLASS, onHiddenRoute);
     return () => {
       document.body.classList.remove(BODY_HIDE_CLASS);
     };
-  }, [hiddenRoutes, location]);
+  }, [onHiddenRoute]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -76,7 +78,6 @@ export default function GhlChatWidget() {
     document.head.appendChild(style);
   }, []);
 
-  const onHiddenRoute = hiddenRoutes.some((route) => location.startsWith(route));
   // Only render the close control when the widget is actually eligible to display
   // (script configured, route not in hidden list, and user hasn't dismissed).
   if (dismissed || !widgetSrc || onHiddenRoute) return null;
